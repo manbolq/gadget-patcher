@@ -29,7 +29,7 @@ RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools \
 
 ENV PATH="${ANDROID_SDK_ROOT}/build-tools/${BUILD_TOOLS_VERSION}:${PATH}"
 
-COPY patch-gadget.sh inject_loader.py /opt/patcher/
+COPY patch-gadget.sh inject_loader.py inject_internet.py /opt/patcher/
 RUN chmod +x /opt/patcher/patch-gadget.sh
 
 WORKDIR /work

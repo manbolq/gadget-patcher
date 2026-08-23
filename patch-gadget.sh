@@ -131,6 +131,17 @@ done
 log "patching loader into: ${SMALI#$DEC/}"
 python3 "$HERE/inject_loader.py" "$SMALI" "$GADGET_LIB"
 
+# The gadget's listen socket needs INTERNET. Apps without it die with
+# "Unable to create socket: Operation not permitted". Patch the binary manifest
+# in place (keeps the safe `-r` decode) when the permission is missing.
+if [[ -n "$AAPT" ]] && "$AAPT" dump permissions "$INPUT" 2>/dev/null \
+     | grep -q 'android.permission.INTERNET'; then
+  log "INTERNET permission already declared"
+else
+  log "adding INTERNET permission (binary manifest)"
+  python3 "$HERE/inject_internet.py" "$DEC/AndroidManifest.xml"
+fi
+
 # ------------------------------------------------------------------ gadget config
 if [[ -n "$SCRIPT_JS" ]]; then
   [[ -f "$SCRIPT_JS" ]] || die "--script file not found: $SCRIPT_JS"
